@@ -1,4 +1,4 @@
-import { site, contacts, services } from '../data/site.mjs';
+import { site, contacts, services, serviceOptions } from '../data/site.mjs';
 import { html, map } from '../lib/html.mjs';
 import { icon } from '../lib/icons.mjs';
 import { pageHero } from '../lib/components.mjs';
@@ -6,15 +6,6 @@ import { pageHero } from '../lib/components.mjs';
 const crumbs = [
   { label: 'Home', href: '/' },
   { label: 'Contact', href: '/contact/' },
-];
-
-const serviceOptions = [
-  'Web Development',
-  'Mobile App Development',
-  'Custom Software Development',
-  'Business Automation',
-  'Software Maintenance',
-  'Other',
 ];
 
 const field = ({ id, label, type = 'text', required = false, autocomplete, hint, attrs = '' }) => html`<div>
@@ -27,9 +18,9 @@ const field = ({ id, label, type = 'text', required = false, autocomplete, hint,
 // The form posts to the address in data-endpoint when one is configured
 // (see README "Contact form"). Until then it prepares an email in the
 // visitor's mail app. The mailto action is the no-JavaScript fallback.
-const form = html`<form class="card p-6 sm:p-8 lg:p-10" action="mailto:${site.email}" method="post" enctype="text/plain" data-contact-form data-endpoint="" aria-labelledby="form-title">
-  <h2 id="form-title" class="text-2xl font-semibold tracking-tight">Tell us about your project</h2>
-  <p class="mt-2">Fields marked <span class="text-red-700 dark:text-red-400">*</span> are required.</p>
+const form = html`<form id="quote" class="card scroll-mt-24 p-6 sm:p-8 lg:p-10" action="mailto:${site.email}" method="post" enctype="text/plain" data-contact-form data-endpoint="" aria-labelledby="form-title">
+  <h2 id="form-title" class="text-2xl font-semibold tracking-tight">Request a quote</h2>
+  <p class="mt-2">Tell us about your project and we will reply with a recommended solution and a quote. Fields marked <span class="text-red-700 dark:text-red-400">*</span> are required.</p>
 
   <div class="mt-6 rounded-md border border-red-200 bg-red-50 p-4 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300" role="alert" tabindex="-1" data-form-summary hidden></div>
 
@@ -71,7 +62,8 @@ ${pageHero({
   crumbs,
   eyebrow: 'Contact',
   title: 'Let’s Build Something That Moves Your Business Forward',
-  lead: 'Tell us about your business, your idea or the process you want to digitize. Use the form, call us, or send a WhatsApp message — whichever is easiest for you.',
+  lead: 'Request a quote for a website, online store, app or custom system. Tell us about your business and what you want to achieve. Use the form, call us, or send a WhatsApp message — whichever is easiest for you.',
+  actions: `<a href="#quote" class="btn-primary">Request a Quote${icon('arrow-down')}</a><a href="${contacts[0].waLinkWithMessage}" class="btn-secondary" target="_blank" rel="noopener">${icon('message-circle')}Chat on WhatsApp</a>`,
 })}
 
 <section class="section" aria-label="Contact options">
@@ -115,7 +107,7 @@ ${pageHero({
         [
           ['We get in touch', 'We reply to discuss your message and arrange a conversation.'],
           ['We understand your needs', 'We ask about your business, goals and current processes.'],
-          ['You receive a proposal', 'We outline a recommended solution, scope and next steps.'],
+          ['You receive a quote', 'We outline a recommended solution, scope, price and next steps.'],
         ],
         ([t, d], i) => `<li data-reveal style="--reveal-delay:${i * 80}ms">
         <span class="flex h-9 w-9 items-center justify-center rounded-full border border-primary-200 bg-white text-sm font-semibold text-primary-700 dark:border-primary-800 dark:bg-ink-950 dark:text-primary-300">${i + 1}</span>
@@ -130,7 +122,7 @@ ${pageHero({
 <section class="section" aria-labelledby="explore-title">
   <div class="container">
     <h2 id="explore-title" class="text-2xl font-semibold tracking-tight">Still exploring? See what we can build for you</h2>
-    <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+    <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       ${map(
         services,
         (s) => `<li><a href="${s.href}" class="card card-hover flex h-full items-center gap-3 p-4 font-semibold text-ink dark:text-white">${icon(s.icon, 'h-5 w-5 shrink-0 text-primary dark:text-primary-400')}${s.shortName}</a></li>`,

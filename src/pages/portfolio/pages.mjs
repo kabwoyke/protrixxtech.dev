@@ -4,7 +4,8 @@ import { projects } from '../../data/site.mjs';
 import { html, map, esc } from '../../lib/html.mjs';
 import { icon } from '../../lib/icons.mjs';
 import { ids } from '../../lib/layout.mjs';
-import { pageHero, sectionHeader, checkList, ctaBand, browserMock } from '../../lib/components.mjs';
+import { pageHero, sectionHeader, checkList, ctaBand, browserMock, pageShot, phoneShot } from '../../lib/components.mjs';
+import { quoteHref } from '../../data/site.mjs';
 
 const caseStudies = {
   'scopus-agro-solutions': {
@@ -81,7 +82,8 @@ ${pageHero({
   crumbs: portfolioCrumbs,
   eyebrow: 'Portfolio',
   title: 'Our Work for Kenyan Businesses',
-  lead: 'A selection of projects delivered by Protrixx Tech Solutions for organizations in agriculture, education and real estate. Each case study explains the business context and what the project set out to achieve.',
+  lead: 'A selection of projects delivered by Protrixx Tech Solutions for organizations in agriculture, education and real estate. Each case study includes screenshots of the live website, the business context and what the project set out to achieve.',
+  actions: `<a href="${quoteHref({ service: 'Web Development' })}" class="btn-primary">Get a Website${icon('arrow-right')}</a><a href="${quoteHref()}" class="btn-secondary">Request a Quote</a>`,
 })}
 
 <section class="section" aria-labelledby="projects-title">
@@ -96,6 +98,10 @@ ${pageHero({
           <p class="text-xs font-semibold uppercase tracking-[0.14em] text-primary-700 dark:text-primary-300">${p.category} · ${p.type}</p>
           <h3 class="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">${p.name}</h3>
           <p class="mt-4 text-lg leading-relaxed">${p.summary}</p>
+          <ul class="mt-6 flex flex-wrap gap-2" aria-label="Key features">
+            ${map(p.features.slice(0, 4), (f) => `<li class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300">${f}</li>`)}
+          </ul>
+          <p class="mt-5 text-sm text-slate-500 dark:text-slate-400"><span class="font-semibold text-ink dark:text-white">${p.pages.length} pages:</span> ${p.pages.join(', ')}</p>
           <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
             <a href="${p.href}" class="btn-primary whitespace-nowrap" aria-label="Read the ${esc(p.name)} case study">Read Case Study${icon('arrow-right')}</a>
             <a href="${p.url}" class="link-arrow whitespace-nowrap text-sm" target="_blank" rel="noopener">Visit ${p.domain}${icon('arrow-up-right')}<span class="sr-only"> (opens in a new tab)</span></a>
@@ -107,7 +113,7 @@ ${pageHero({
   </div>
 </section>
 
-${ctaBand({ title: 'Want results like these for your business?', text: 'Tell us about your project and we will help you plan a website or software solution that fits your goals.', primary: { label: 'Start a Project', href: '/contact/' } })}
+${ctaBand({ title: 'Want results like these for your business?', text: 'Tell us about your project and we will help you plan a website or software solution that fits your goals.', primary: { label: 'Request a Quote', href: quoteHref() } })}
 `,
 };
 
@@ -122,7 +128,7 @@ ${pageHero({
   eyebrow: `Case study · ${p.category}`,
   title: p.name,
   lead: c.overview,
-  actions: `<a href="${p.url}" class="btn-primary" target="_blank" rel="noopener">Visit the live website${icon('arrow-up-right')}<span class="sr-only"> (opens in a new tab)</span></a><a href="/contact/" class="btn-secondary">Start a Similar Project</a>`,
+  actions: `<a href="${p.url}" class="btn-primary" target="_blank" rel="noopener">Visit the live website${icon('arrow-up-right')}<span class="sr-only"> (opens in a new tab)</span></a><a href="${quoteHref({ service: 'Web Development' })}" class="btn-secondary">Get a Similar Website</a>`,
 })}
 
 <section class="section" aria-labelledby="preview-title">
@@ -144,7 +150,31 @@ ${pageHero({
           ([k, v]) => `<div class="flex justify-between gap-6 py-4"><dt class="text-sm text-slate-500 dark:text-slate-400">${k}</dt><dd class="text-right font-medium text-ink dark:text-white">${v}</dd></div>`,
         )}
       </dl>
+      <h3 class="mt-8 text-sm font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">Pages delivered</h3>
+      <ul class="mt-4 flex flex-wrap gap-2">
+        ${map(p.pages, (pg) => `<li class="rounded-full border border-slate-200 px-3 py-1 text-sm text-slate-700 dark:border-slate-700 dark:text-slate-300">${pg}</li>`)}
+      </ul>
     </aside>
+  </div>
+</section>
+
+<section class="section border-t border-slate-200 dark:border-slate-800" aria-labelledby="gallery-title">
+  <div class="container">
+    ${sectionHeader({
+      eyebrow: 'Inside the website',
+      id: 'gallery-title',
+      title: 'Screenshots from the live site',
+      lead: `Key pages from ${esc(p.domain)} on desktop and mobile.`,
+    })}
+    <div class="mt-12 grid items-start gap-10 lg:grid-cols-12">
+      <div class="grid gap-10 md:grid-cols-2 lg:col-span-9">
+        ${map(p.gallery, (g) => `<div data-reveal>${pageShot({ src: g.src, alt: `${g.caption} on the ${p.name} website`, domain: p.domain, caption: g.caption, href: g.url })}</div>`)}
+      </div>
+      <figure class="lg:col-span-3" data-reveal>
+        ${phoneShot({ src: p.mobileScreenshot, alt: `The ${p.name} homepage on a mobile phone` })}
+        <figcaption class="mt-4 text-center text-sm text-slate-600 dark:text-slate-400">Homepage on a phone</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -164,6 +194,8 @@ ${pageHero({
       <div class="card p-6 sm:p-8">
         <h2 class="text-lg font-semibold">Key project objectives</h2>
         ${checkList(c.objectives, 'mt-5 space-y-3.5')}
+        <h2 class="mt-8 border-t border-slate-200 pt-6 text-lg font-semibold dark:border-slate-800">What the website includes</h2>
+        ${checkList(p.features, 'mt-5 space-y-3.5')}
         <div class="mt-8 border-t border-slate-200 pt-6 dark:border-slate-800">
           <a href="${c.related.href}" class="link-arrow">${c.related.label}${icon('arrow-right')}</a>
         </div>
@@ -192,7 +224,7 @@ ${pageHero({
   </div>
 </section>
 
-${ctaBand({ title: `Planning a project like ${p.name}?`, text: 'We would be glad to hear about your business and what you want your website or software to achieve.', primary: { label: 'Start a Project', href: '/contact/' } })}
+${ctaBand({ title: `Planning a project like ${p.name}?`, text: 'We would be glad to hear about your business and what you want your website or software to achieve.', primary: { label: 'Request a Quote', href: quoteHref({ service: 'Web Development' }) } })}
 `;
 
   return {

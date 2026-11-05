@@ -1,6 +1,6 @@
 // Service worker: precaches the offline page, serves pages network-first
 // (falling back to cache, then /offline), and static assets cache-first.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const PAGES = `protrixx-pages-${VERSION}`;
 const ASSETS = `protrixx-assets-${VERSION}`;
 const PRECACHE = ['/', '/404.html', '/css/styles.css', '/js/main.js', '/assets/icons/icon-192.png'];

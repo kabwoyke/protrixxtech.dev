@@ -130,7 +130,27 @@ Two extra places to update if the email or primary WhatsApp number changes:
 
 Only publish verified information. Do not add metrics, technologies, testimonials or results unless the client has confirmed them.
 
-Project previews are illustrations drawn in HTML (`browserMock()` in `src/lib/components.mjs`), so the site works without screenshots. To use real screenshots, save them (with the client's permission) in `src/assets/images/` as WebP, about 1200px wide. Replace the `browserMock(...)` call with an `<img>` that has `width`, `height`, `loading="lazy"` and descriptive `alt` text.
+Each project in `src/data/site.mjs` has three kinds of screenshot in `src/assets/images/portfolio/` (WebP):
+
+- `<slug>-800.webp` / `-1600.webp`: homepage, 16:7, used on cards.
+- `<slug>-<file>-800.webp` / `-1600.webp`: inner pages, 16:10 (1440x900 viewport), listed in the project's `gallery` with a caption and page path.
+- `<slug>-mobile-360.webp` / `-720.webp`: homepage on a 390x844 phone viewport.
+
+Also keep each project's `pages` and `features` lists accurate to the live site.
+
+## Offers
+
+Special offers live in `src/data/offers.mjs` (the field list is at the top of that file). They appear on `/offers/` and in the "Current offers" section on the homepage. While at least one offer is live, an "Offers" link also appears in the navigation. Put each offer's image in `src/assets/images/offers/`; images are shown uncropped, so flyers with text work well.
+
+- Offers with `draft: true` stay hidden unless you build with `SHOW_DRAFTS=1 npm run dev`.
+- Offers past their `validUntil` date are left out of the build, and the browser also hides them even before the next rebuild.
+- With no live offers, `/offers/` stays up and shows a "no offers right now" message, so printed QR codes never lead to a dead page.
+
+The printable QR code for the offers page is `offerimages/protrixx-offers-qr.svg` (use this one for print) or `.png`. It opens `https://www.protrixxtechsolutions.dev/offers/`.
+
+## Quote links and packages
+
+Use `quoteHref({ service, pkg })` from `src/data/site.mjs` for "Request a Quote" buttons. It links to `/contact/#quote` and pre-fills the form's service (which must match one of `serviceOptions`) and package. Homepage packages are defined in `packages` in the same file; no prices are published.
 
 ## Adding a page (e.g. a future blog)
 

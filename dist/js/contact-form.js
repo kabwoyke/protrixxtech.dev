@@ -38,6 +38,22 @@ export function initContactForm() {
 
   const value = (name) => (form.elements[name]?.value ?? '').trim();
 
+  // Quote links elsewhere on the site pass ?service=, ?package= and ?offer= to pre-fill the form.
+  const params = new URLSearchParams(window.location.search);
+  const service = form.elements.service;
+  const wantedService = params.get('service');
+  if (service && wantedService && [...service.options].some((o) => o.value === wantedService)) service.value = wantedService;
+  const pkg = params.get('package')?.trim().slice(0, 60);
+  const message = form.elements.message;
+  if (message && pkg && /^[\w\s&-]+$/.test(pkg) && !message.value) {
+    message.value = `I'm interested in the ${pkg} package. `;
+  }
+  // Offer titles are free text; .value never renders HTML, so only trim and drop control characters.
+  const offer = params.get('offer')?.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 120);
+  if (message && offer && !message.value) {
+    message.value = `I'd like to claim the offer: "${offer}". `;
+  }
+
   function setError(name, message) {
     const input = form.elements[name];
     const error = form.querySelector(`[data-error-for="${name}"]`);

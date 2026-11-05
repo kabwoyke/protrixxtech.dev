@@ -24,7 +24,7 @@ export const webDevelopment = {
     items: [
       { icon: 'building-2', title: 'Corporate websites', text: 'Clear, professional websites that present your company, services and team with the credibility clients and partners expect.' },
       { icon: 'store', title: 'Business websites', text: 'Websites for SMEs that explain your offer, show your work and make it easy for customers to call, message or request a quote.' },
-      { icon: 'shopping-cart', title: 'E-commerce', text: 'Online stores that let customers browse products, place orders and pay, with an admin area your team can manage.' },
+      { icon: 'shopping-cart', title: 'E-commerce', text: `Online stores that let customers browse products, place orders and pay, with an admin area your team can manage. ${link('/services/ecommerce-development/', 'More on e-commerce development')}.` },
       { icon: 'panels-top-left', title: 'Web applications', text: 'Browser-based tools such as portals, booking systems and dashboards that replace manual work with a structured workflow.' },
       { icon: 'search', title: 'SEO-friendly builds', text: 'Clean structure, fast pages, proper metadata and sitemaps, so search engines can understand and index your website.' },
       { icon: 'refresh-cw', title: 'Redesigns', text: 'Rebuilding outdated websites to be faster, mobile-friendly and easier to update, without losing what already works.' },
@@ -63,11 +63,80 @@ export const webDevelopment = {
     { q: 'Will my website work well on mobile phones?', a: 'Yes. Every website we build is responsive and designed mobile-first, because many visitors in Kenya browse primarily on their phones.' },
     { q: 'Can you maintain the website after launch?', a: `Yes. We offer ongoing ${link('/services/software-maintenance/', 'software maintenance and support')}, including updates, fixes, security improvements and new features.` },
   ],
-  related: ['custom-software-development', 'mobile-app-development', 'software-maintenance'],
+  related: ['ecommerce-development', 'custom-software-development', 'mobile-app-development'],
   cta: {
     title: 'Ready for a website that works as hard as you do?',
     text: 'Tell us about your business and goals, and we will recommend the right website or web application for you.',
-    primary: { label: 'Start a Project', href: '/contact/' },
+    primary: { label: 'Request a Quote', href: '/contact/' },
+  },
+};
+
+export const ecommerceDevelopment = {
+  slug: 'ecommerce-development',
+  title: 'E-commerce Website Development in Kenya | Protrixx Tech Solutions',
+  description:
+    'E-commerce website development in Kenya. Protrixx Tech Solutions builds mobile-friendly online stores with product catalogs, checkout, online payments and order management.',
+  serviceType: 'E-commerce website development',
+  h1: 'E-commerce Websites for Kenyan Businesses',
+  lead: 'We build online stores that let your customers browse products, order and pay from their phones — and give your team a simple way to manage products, stock and orders behind the scenes.',
+  glance: [
+    'Product catalogs with categories and search',
+    'Cart, checkout and online payments',
+    'Order, stock and customer management',
+    'Mobile-first and fast on mobile data',
+    'Training and ongoing support',
+  ],
+  build: {
+    title: 'Everything an online store needs to sell',
+    lead: 'An online store is more than a list of products. We build the full flow, from the first product a customer sees to the order your team packs and delivers.',
+    items: [
+      { icon: 'boxes', title: 'Product catalogs', text: 'Products organized into categories, with photos, descriptions, variants such as size or colour, and search so customers find what they want quickly.' },
+      { icon: 'shopping-cart', title: 'Cart and checkout', text: 'A short, clear checkout that works well on phones, with delivery details, order notes and an order summary customers can trust.' },
+      { icon: 'wallet', title: 'Online payments', text: 'Payment options your customers already use, such as M-Pesa and card payments, or pay on delivery where that suits your business.' },
+      { icon: 'clipboard-list', title: 'Order management', text: 'An admin area where your team can see new orders, update their status, manage stock levels and keep customer records.' },
+      { icon: 'bell-ring', title: 'Notifications', text: 'Automatic order confirmations and status updates by email or SMS, plus alerts for your team when a new order arrives.' },
+      { icon: 'chart-column', title: 'Sales reports', text: 'Simple dashboards showing orders, revenue and best-selling products, so you can make decisions with real numbers.' },
+    ],
+  },
+  approach: {
+    title: 'Online stores built for how Kenyans shop',
+    paragraphs: [
+      'Most of your customers will shop on a phone, often on mobile data. We design stores to load fast, keep the checkout short and make it easy to ask a question on WhatsApp before buying.',
+      `We start with the products you sell and how you deliver them, then build the store around that. If you also need internal tools — stock across branches, supplier orders or reporting — we can connect the store to ${link('/services/custom-software-development/', 'custom business software')}.`,
+    ],
+    points: [
+      { icon: 'smartphone', title: 'Mobile-first', text: 'Product pages and checkout designed for small screens first.' },
+      { icon: 'gauge', title: 'Fast pages', text: 'Optimized images and lean code so products load quickly on mobile networks.' },
+      { icon: 'search', title: 'Found on Google', text: 'Clean product URLs, metadata and structured data to help products appear in search.' },
+      { icon: 'message-circle', title: 'WhatsApp-friendly', text: 'Quick ways to ask about a product or share it with friends and family.' },
+      { icon: 'lock', title: 'Secure checkout', text: 'HTTPS throughout and careful handling of customer and payment details.' },
+      { icon: 'graduation-cap', title: 'Training', text: 'We show your team how to add products, process orders and update the store.' },
+    ],
+  },
+  fit: {
+    title: 'When an online store makes sense',
+    lead: 'An e-commerce website is worth it when customers already want to buy from you, but ordering still depends on calls, messages and manual follow-up.',
+    items: [
+      'You take orders through WhatsApp, calls or social media and track them by hand',
+      'Customers keep asking what is in stock and how much it costs',
+      'You want to sell beyond your physical shop or outside business hours',
+      'You need to accept payments online and match them to orders',
+      'You want clear records of orders, customers and sales',
+    ],
+    cta: 'Request a quote for your online store',
+    ctaHref: '/contact/?service=E-commerce%20Website#quote',
+  },
+  faqs: [
+    { q: 'How much does an e-commerce website cost in Kenya?', a: 'It depends on the number of products, payment and delivery options, and features such as customer accounts or stock management. Tell us about your products and how you sell today, and we will send a clear quote for your store.' },
+    { q: 'Can customers pay with M-Pesa?', a: 'Online stores in Kenya usually need M-Pesa alongside card payments. We plan payment options with you at the start, based on how your customers prefer to pay.' },
+    { q: 'Will I be able to add products and manage orders myself?', a: 'Yes. Every store includes an admin area for products, stock and orders, and we train your team to use it.' },
+    { q: 'Can you add online ordering to my existing website?', a: `Often, yes. Depending on how your current site is built, we can add a store to it or rebuild it as part of a ${link('/services/web-development/', 'website redesign')}.` },
+  ],
+  related: ['web-development', 'custom-software-development', 'software-maintenance'],
+  cta: {
+    title: 'Ready to start selling online?',
+    text: 'Tell us what you sell and how you deliver it, and we will recommend the right online store for your business.',
+    primary: { label: 'Request a Quote', href: '/contact/?service=E-commerce%20Website#quote' },
   },
 };
 

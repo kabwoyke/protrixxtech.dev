@@ -1,7 +1,36 @@
-import { site, services, projects } from '../data/site.mjs';
-import { html, map } from '../lib/html.mjs';
+import { site, services, projects, packages, quoteHref, primaryContact } from '../data/site.mjs';
+import { html, map, esc } from '../lib/html.mjs';
 import { icon } from '../lib/icons.mjs';
-import { sectionHeader, checkList, ctaBand, browserMock } from '../lib/components.mjs';
+import { sectionHeader, checkList, ctaBand, browserMock, storeMock, offerCard } from '../lib/components.mjs';
+import { liveOffers } from '../data/offers.mjs';
+
+const offersSection = liveOffers.length
+  ? html`<section id="offers" class="section scroll-mt-20 border-b border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/30" aria-labelledby="offers-title" data-offers>
+  <div class="container">
+    <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+      ${sectionHeader({
+        eyebrow: 'Current offers',
+        id: 'offers-title',
+        title: 'Special offers for your business',
+        lead: 'Limited-time deals on websites and software. Claim an offer and we will get back to you with the details.',
+      })}
+      <a href="/offers/" class="link-arrow shrink-0" data-reveal>See all offers${icon('arrow-right')}</a>
+    </div>
+    <div class="mt-12 grid gap-6 ${liveOffers.length === 1 ? 'mx-auto max-w-3xl' : liveOffers.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-3'}">
+      ${map(liveOffers, (o) => offerCard(o, { compact: true }))}
+    </div>
+  </div>
+</section>`
+  : '';
+
+const ecommerceFeatures = [
+  { icon: 'boxes', title: 'Product catalog', text: 'Categories, photos, variants and search.' },
+  { icon: 'shopping-cart', title: 'Cart & checkout', text: 'A short checkout that works well on phones.' },
+  { icon: 'wallet', title: 'Online payments', text: 'M-Pesa, cards or pay on delivery.' },
+  { icon: 'clipboard-list', title: 'Order management', text: 'Track orders, stock and customers.' },
+  { icon: 'bell-ring', title: 'Notifications', text: 'Order confirmations and team alerts.' },
+  { icon: 'chart-column', title: 'Sales reports', text: 'See revenue and best-selling products.' },
+];
 
 const valuePoints = [
   { icon: 'target', title: 'Business-focused', text: 'We build software around real business requirements and workflows, starting from how your team actually works.' },
@@ -101,9 +130,10 @@ const body = html`
       </p>
       <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-600 dark:text-slate-400">Protrixx Tech Solutions helps businesses in Kenya and beyond turn ideas, processes and business challenges into reliable, scalable digital solutions — from websites and mobile apps to custom business software and automation.</p>
       <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-        <a href="/contact/" class="btn-primary">Start a Project${icon('arrow-right')}</a>
-        <a href="/services/" class="btn-secondary">Explore Our Services</a>
+        <a href="${quoteHref({ service: 'Web Development' })}" class="btn-primary">Get a Website${icon('arrow-right')}</a>
+        <a href="${quoteHref()}" class="btn-secondary">${icon('file-text')}Request a Quote</a>
       </div>
+      <p class="mt-4 text-sm text-slate-600 dark:text-slate-400">Prefer to chat? <a href="${primaryContact.waLinkWithMessage}" class="font-semibold text-primary-700 underline-offset-4 hover:underline dark:text-primary-300" target="_blank" rel="noopener">Message us on WhatsApp</a> or <a href="/services/" class="font-semibold text-primary-700 underline-offset-4 hover:underline dark:text-primary-300">explore our services</a>.</p>
       <ul class="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-600 dark:text-slate-400">
         ${map(['Web & mobile', 'Custom business software', 'Process automation'], (t) => `<li class="flex items-center gap-2">${icon('check', 'h-4 w-4 text-primary dark:text-primary-400')}${t}</li>`)}
       </ul>
@@ -111,6 +141,8 @@ const body = html`
     <div class="lg:col-span-6 lg:pl-6">${heroVisual}</div>
   </div>
 </section>
+
+${offersSection}
 
 <section class="section" aria-labelledby="why-title">
   <div class="container grid gap-12 lg:grid-cols-12 lg:gap-16">
@@ -153,7 +185,7 @@ const body = html`
     </div>
     <div class="mt-14 grid gap-px overflow-hidden rounded-lg border border-slate-200 bg-slate-200 dark:border-slate-800 dark:bg-slate-800 sm:grid-cols-2 lg:grid-cols-3">
       ${map(
-        services,
+        services.filter((s) => s.slug !== 'ecommerce-development'),
         (s) => `<a href="${s.href}" class="group flex flex-col bg-white p-7 transition-colors hover:bg-primary-50/40 dark:bg-ink-950 dark:hover:bg-slate-900 sm:p-8" data-reveal>
         <span class="icon-tile">${icon(s.icon)}</span>
         <h3 class="mt-6 text-xl font-semibold">${s.name}</h3>
@@ -170,6 +202,37 @@ const body = html`
         <a href="/contact/" class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-primary-200">Request a Consultation${icon('arrow-right', 'h-4 w-4')}</a>
       </div>
     </div>
+  </div>
+</section>
+
+
+<section class="section overflow-hidden" aria-labelledby="ecommerce-title">
+  <div class="container grid items-center gap-16 lg:grid-cols-12 lg:gap-12">
+    <div class="lg:col-span-6">
+      ${sectionHeader({
+        eyebrow: 'E-commerce',
+        id: 'ecommerce-title',
+        title: 'Sell online with a store built for your customers',
+        lead: 'Still taking orders through WhatsApp, calls and DMs? We build online stores where customers browse your products, order and pay from their phones, while your team manages everything from one dashboard.',
+      })}
+      <ul class="mt-10 grid gap-x-6 gap-y-6 sm:grid-cols-2">
+        ${map(
+          ecommerceFeatures,
+          (f, i) => `<li class="flex gap-4" data-reveal style="--reveal-delay:${(i % 2) * 60}ms">
+          <span class="icon-tile h-10 w-10">${icon(f.icon, 'h-5 w-5')}</span>
+          <div>
+            <h3 class="font-semibold">${f.title}</h3>
+            <p class="mt-1 text-sm leading-relaxed">${f.text}</p>
+          </div>
+        </li>`,
+        )}
+      </ul>
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row" data-reveal>
+        <a href="${quoteHref({ service: 'E-commerce Website', pkg: 'Online Store' })}" class="btn-primary">Get an Online Store${icon('arrow-right')}</a>
+        <a href="/services/ecommerce-development/" class="btn-secondary">E-commerce Development</a>
+      </div>
+    </div>
+    <div class="pb-16 lg:col-span-6 lg:pl-6" data-reveal>${storeMock()}</div>
   </div>
 </section>
 
@@ -252,7 +315,10 @@ const body = html`
           <p class="text-xs font-semibold uppercase tracking-[0.14em] text-primary-700 dark:text-primary-300">${p.category}</p>
           <h3 class="mt-2 text-xl font-semibold">${p.name}</h3>
           <p class="mt-3 flex-1 leading-relaxed">${p.summary}</p>
-          <a href="${p.href}" class="btn-secondary mt-6 self-start" aria-label="View project: ${p.name} case study">View Project${icon('arrow-right')}</a>
+          <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <a href="${p.href}" class="btn-secondary" aria-label="View project: ${p.name} case study">View Project${icon('arrow-right')}</a>
+            <a href="${p.url}" class="link-arrow text-sm" target="_blank" rel="noopener">Live site${icon('arrow-up-right')}<span class="sr-only"> ${p.domain} (opens in a new tab)</span></a>
+          </div>
         </div>
       </article>`,
       )}
@@ -260,7 +326,34 @@ const body = html`
   </div>
 </section>
 
-<section class="section" aria-labelledby="industries-title">
+
+<section class="section" aria-labelledby="packages-title" id="packages">
+  <div class="container">
+    ${sectionHeader({
+      eyebrow: 'Packages',
+      id: 'packages-title',
+      title: 'Affordable packages for every stage of your business',
+      lead: 'Start with what you need today and grow from there. Every project is quoted to its scope, so you only pay for what your business actually needs.',
+      center: true,
+    })}
+    <div class="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+      ${map(
+        packages,
+        (pk, i) => `<article class="card relative flex flex-col p-6 sm:p-7 ${pk.featured ? 'border-primary ring-1 ring-primary dark:border-primary-400 dark:ring-primary-400' : ''}" data-reveal style="--reveal-delay:${i * 60}ms">
+        ${pk.featured ? '<span class="absolute -top-3 left-6 rounded-full bg-primary px-3 py-0.5 text-xs font-semibold text-white">Recommended</span>' : ''}
+        <span class="icon-tile">${icon(pk.icon)}</span>
+        <h3 class="mt-5 text-xl font-semibold">${pk.name}</h3>
+        <p class="mt-2 leading-relaxed">${pk.audience}</p>
+        ${checkList(pk.includes, 'mt-6 flex-1 space-y-3 border-t border-slate-200 pt-6 text-[0.9375rem] dark:border-slate-800')}
+        <a href="${quoteHref({ service: pk.service, pkg: pk.name })}" class="${pk.featured ? 'btn-primary' : 'btn-secondary'} mt-8 w-full" aria-label="Request a quote for the ${pk.name} package">Request a Quote${icon('arrow-right')}</a>
+      </article>`,
+      )}
+    </div>
+    <p class="mt-8 text-center text-sm text-slate-600 dark:text-slate-400" data-reveal>Not sure which fits? <a href="${primaryContact.waLinkWithMessage}" class="font-semibold text-primary-700 underline-offset-4 hover:underline dark:text-primary-300" target="_blank" rel="noopener">Ask us on WhatsApp</a> and we will recommend one.</p>
+  </div>
+</section>
+
+<section class="section border-t border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/30" aria-labelledby="industries-title">
   <div class="container grid gap-12 lg:grid-cols-12 lg:gap-16">
     <div class="lg:col-span-5">
       ${sectionHeader({
@@ -282,7 +375,7 @@ const body = html`
   </div>
 </section>
 
-${ctaBand()}
+${ctaBand({ primary: { label: 'Request a Quote', href: quoteHref() } })}
 `;
 
 export default {

@@ -3,7 +3,9 @@
 import { initTheme } from './theme.js';
 import { initNavigation } from './navigation.js';
 import { initAnimations, initFlourishes, initTyped } from './animations.js';
+import { initOffers } from './offers.js';
 
+initOffers();
 initTheme();
 initNavigation();
 initAnimations();

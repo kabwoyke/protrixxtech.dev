@@ -1,5 +1,5 @@
 // Shared layout for individual service pages. Content lives in content.mjs.
-import { serviceBySlug, contacts } from '../../data/site.mjs';
+import { serviceBySlug, contacts, quoteHref } from '../../data/site.mjs';
 import { html, map } from '../../lib/html.mjs';
 import { icon } from '../../lib/icons.mjs';
 import { ids } from '../../lib/layout.mjs';
@@ -7,6 +7,7 @@ import { pageHero, sectionHeader, checkList, ctaBand, relatedServices, faqSectio
 
 export function servicePage(c) {
   const s = serviceBySlug[c.slug];
+  const quote = quoteHref({ service: s.formOption });
   const crumbs = [
     { label: 'Home', href: '/' },
     { label: 'Services', href: '/services/' },
@@ -32,7 +33,7 @@ ${pageHero({
   eyebrow: s.name,
   title: c.h1,
   lead: c.lead,
-  actions: `<a href="/contact/" class="btn-primary">Start a Project${icon('arrow-right')}</a><a href="${contacts[0].waLinkWithMessage}" class="btn-secondary" target="_blank" rel="noopener">${icon('message-circle')}Chat on WhatsApp</a>`,
+  actions: `<a href="${quote}" class="btn-primary">Request a Quote${icon('arrow-right')}</a><a href="${contacts[0].waLinkWithMessage}" class="btn-secondary" target="_blank" rel="noopener">${icon('message-circle')}Chat on WhatsApp</a>`,
   aside,
 })}
 
@@ -83,7 +84,7 @@ ${pageHero({
     <div class="card p-6 sm:p-8" data-reveal>
       ${checkList(c.fit.items, 'space-y-4')}
       <div class="mt-8 border-t border-slate-200 pt-6 dark:border-slate-800">
-        <a href="/contact/" class="link-arrow">${c.fit.cta}${icon('arrow-right')}</a>
+        <a href="${c.fit.ctaHref ?? quote}" class="link-arrow">${c.fit.cta}${icon('arrow-right')}</a>
       </div>
     </div>
   </div>
@@ -91,7 +92,7 @@ ${pageHero({
 
 ${faqSection(c.faqs)}
 ${relatedServices(c.related)}
-${ctaBand(c.cta)}
+${ctaBand({ ...c.cta, primary: c.cta.primary.href === '/contact/' ? { ...c.cta.primary, href: quote } : c.cta.primary })}
 `;
 
   return {

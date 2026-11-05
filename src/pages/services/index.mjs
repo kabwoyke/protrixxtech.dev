@@ -1,4 +1,4 @@
-import { services } from '../../data/site.mjs';
+import { services, quoteHref } from '../../data/site.mjs';
 import { html, map } from '../../lib/html.mjs';
 import { icon } from '../../lib/icons.mjs';
 import { pageHero, sectionHeader, checkList, ctaBand } from '../../lib/components.mjs';
@@ -13,8 +13,8 @@ ${pageHero({
   crumbs,
   eyebrow: 'Services',
   title: 'Software Development Services in Kenya',
-  lead: 'Protrixx Tech Solutions offers web development, mobile app development, custom software development, business process automation and software maintenance — practical software solutions for SMEs, growing businesses and organizations.',
-  actions: `<a href="/contact/" class="btn-primary">Start a Project${icon('arrow-right')}</a><a href="/portfolio/" class="btn-secondary">View Our Work</a>`,
+  lead: 'Protrixx Tech Solutions offers web development, e-commerce development, mobile app development, custom software development, business process automation and software maintenance — practical software solutions for SMEs, growing businesses and organizations.',
+  actions: `<a href="${quoteHref()}" class="btn-primary">Request a Quote${icon('arrow-right')}</a><a href="/portfolio/" class="btn-secondary">View Our Work</a>`,
 })}
 
 <section class="section" aria-labelledby="all-services-title">
@@ -27,13 +27,13 @@ ${pageHero({
         <div class="lg:col-span-6">
           <div class="flex items-center gap-4">
             <span class="icon-tile">${icon(s.icon)}</span>
-            <span class="text-sm font-semibold text-slate-400 dark:text-slate-500">0${i + 1}</span>
+            <span class="text-sm font-semibold text-slate-400 dark:text-slate-500">${String(i + 1).padStart(2, '0')}</span>
           </div>
           <h3 class="mt-6 text-2xl font-semibold tracking-tight">${s.name}</h3>
           <p class="mt-3 max-w-prose text-lg leading-relaxed">${s.summary}</p>
           <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
             <a href="${s.href}" class="btn-primary">Explore ${s.shortName.toLowerCase()}${icon('arrow-right')}</a>
-            <a href="/contact/" class="link-arrow text-sm">Discuss a ${s.shortName.toLowerCase()} project${icon('arrow-right')}</a>
+            <a href="${quoteHref({ service: s.formOption })}" class="link-arrow text-sm">Get a ${s.shortName.toLowerCase()} quote${icon('arrow-right')}</a>
           </div>
         </div>
         <div class="border-t border-slate-200 pt-8 dark:border-slate-800 lg:col-span-6 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
@@ -80,7 +80,7 @@ export default {
   path: '/services/',
   title: 'Software Development Services Kenya | Protrixx Tech Solutions',
   description:
-    'Explore software development services in Kenya from Protrixx Tech Solutions: web development, mobile apps, custom software, business process automation and software maintenance.',
+    'Explore software development services in Kenya from Protrixx Tech Solutions: web development, e-commerce, mobile apps, custom software, business process automation and software maintenance.',
   breadcrumbs: crumbs,
   priority: '0.9',
   body,

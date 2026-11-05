@@ -182,7 +182,7 @@ function header(current) {
     </nav>
 
     <div class="flex items-center gap-2">
-      <a href="/contact/" class="btn-primary hidden lg:inline-flex">Start a Project</a>
+      <a href="/contact/#quote" class="btn-primary hidden lg:inline-flex">Request a Quote</a>
       ${themeToggle()}
       <button type="button" class="icon-btn group lg:hidden" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
         ${icon('menu', 'block group-aria-expanded:hidden')}${icon('x', 'hidden group-aria-expanded:block')}
@@ -199,7 +199,7 @@ function header(current) {
         )}
       </ul>
       <div class="mt-4 grid gap-3 pb-2 sm:grid-cols-2">
-        <a href="/contact/" class="btn-primary w-full">Start a Project</a>
+        <a href="/contact/#quote" class="btn-primary w-full">Request a Quote</a>
         <a href="${contacts[0].waLinkWithMessage}" class="btn-secondary w-full" target="_blank" rel="noopener">${icon('message-circle')}Chat on WhatsApp</a>
       </div>
     </nav>
