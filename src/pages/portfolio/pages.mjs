@@ -44,6 +44,42 @@ const caseStudies = {
     ],
     related: { href: '/services/web-development/', label: 'Explore our web development services' },
   },
+  'narris-international': {
+    description:
+      'Case study: a corporate website for Narris International, a Nairobi-based strategy and communication consultancy, built by Protrixx Tech Solutions.',
+    overview:
+      'Narris International is a strategy and communication consultancy serving leaders and institutions. Protrixx Tech Solutions delivered a corporate website that explains what the firm does and how it thinks, and invites visitors to start a conversation.',
+    context:
+      'A consultancy sells clarity, so its own website has to be clear. Leaders and business owners need to understand quickly what the firm offers, how it works and how to reach it.',
+    solution:
+      'The website opens with a full-screen message, then moves through who the firm is, the services it offers, its philosophy and guiding principles, and who it serves. An enquiry form with phone and WhatsApp options closes the page.',
+    objectives: [
+      'Communicate the firm\'s positioning clearly',
+      'Present services in a structured, scannable way',
+      'Reflect a professional, trustworthy brand',
+      'Make it easy to start a conversation',
+      'Work well on desktop and mobile',
+    ],
+    related: { href: '/services/web-development/', label: 'Explore our web development services' },
+  },
+  'branham-samwel': {
+    description:
+      'Case study: a blogging website for Branham Samwel with searchable articles, topic filters and article types, built by Protrixx Tech Solutions.',
+    overview:
+      'Branham Samwel is a personal blogging website for essays and observations on society, business, generations and institutions. Protrixx Tech Solutions delivered a clean, readable site that makes a growing article library easy to explore.',
+    context:
+      'A blog grows over time, and readers need ways to find what interests them. The site needed to stay calm and readable while supporting search and browsing across many articles.',
+    solution:
+      'The Articles page offers full-text search, topic category filters and an article type filter, with cards showing each piece\'s category, summary, date and reading time. Featured, About and Contact pages complete the site.',
+    objectives: [
+      'Make long-form writing pleasant to read',
+      'Help readers find articles by search, topic and type',
+      'Show reading time and publication date at a glance',
+      'Highlight featured articles',
+      'Provide a responsive experience on all devices',
+    ],
+    related: { href: '/services/web-development/', label: 'Explore our web development services' },
+  },
   'flora-prime-properties': {
     description:
       'Case study: a real estate website for Flora Prime Properties, a Kenyan property business, built by Protrixx Tech Solutions.',
@@ -73,7 +109,7 @@ const indexPage = {
   path: '/portfolio/',
   title: 'Software Projects & Portfolio | Protrixx Tech Solutions',
   description:
-    'See websites and software projects delivered by Protrixx Tech Solutions for Kenyan businesses in agriculture, education and real estate.',
+    'See websites and software projects delivered by Protrixx Tech Solutions for Kenyan businesses in agriculture, education, real estate, consulting and publishing.',
   breadcrumbs: portfolioCrumbs,
   schemaType: 'CollectionPage',
   priority: '0.8',
@@ -82,7 +118,7 @@ ${pageHero({
   crumbs: portfolioCrumbs,
   eyebrow: 'Portfolio',
   title: 'Our Work for Kenyan Businesses',
-  lead: 'A selection of projects delivered by Protrixx Tech Solutions for organizations in agriculture, education and real estate. Each case study includes screenshots of the live website, the business context and what the project set out to achieve.',
+  lead: 'A selection of projects delivered by Protrixx Tech Solutions for organizations in agriculture, education, real estate, consulting and publishing. Each case study includes screenshots of the live website, the business context and what the project set out to achieve.',
   actions: `<a href="${quoteHref({ service: 'Web Development' })}" class="btn-primary">Get a Website${icon('arrow-right')}</a><a href="${quoteHref()}" class="btn-secondary">Request a Quote</a>`,
 })}
 
@@ -158,25 +194,25 @@ ${pageHero({
   </div>
 </section>
 
-<section class="section border-t border-slate-200 dark:border-slate-800" aria-labelledby="gallery-title">
+${p.gallery.length ? `<section class="section border-t border-slate-200 dark:border-slate-800" aria-labelledby="gallery-title">
   <div class="container">
     ${sectionHeader({
       eyebrow: 'Inside the website',
       id: 'gallery-title',
       title: 'Screenshots from the live site',
-      lead: `Key pages from ${esc(p.domain)} on desktop and mobile.`,
+      lead: `Key pages from ${esc(p.domain)}${p.mobileScreenshot ? ' on desktop and mobile' : ''}.`,
     })}
     <div class="mt-12 grid items-start gap-10 lg:grid-cols-12">
-      <div class="grid gap-10 md:grid-cols-2 lg:col-span-9">
+      <div class="grid gap-10 md:grid-cols-2 ${p.mobileScreenshot ? 'lg:col-span-9' : 'lg:col-span-12'}">
         ${map(p.gallery, (g) => `<div data-reveal>${pageShot({ src: g.src, alt: `${g.caption} on the ${p.name} website`, domain: p.domain, caption: g.caption, href: g.url })}</div>`)}
       </div>
-      <figure class="lg:col-span-3" data-reveal>
+      ${p.mobileScreenshot ? `<figure class="lg:col-span-3" data-reveal>
         ${phoneShot({ src: p.mobileScreenshot, alt: `The ${p.name} homepage on a mobile phone` })}
         <figcaption class="mt-4 text-center text-sm text-slate-600 dark:text-slate-400">Homepage on a phone</figcaption>
-      </figure>
+      </figure>` : ''}
     </div>
   </div>
-</section>
+</section>` : ''}
 
 <section class="section border-y border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/30" aria-label="Case study details">
   <div class="container grid gap-12 lg:grid-cols-12 lg:gap-16">

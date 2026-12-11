@@ -218,6 +218,37 @@ export const projects = [
       { file: 'contact', caption: 'Contact page with office details, map and enquiry form', page: 'contact.html' },
     ],
   },
+  {
+    slug: 'narris-international',
+    name: 'Narris International',
+    category: 'Consulting',
+    type: 'Corporate website',
+    url: 'https://narrisinternational.com/',
+    domain: 'narrisinternational.com',
+    summary:
+      'A corporate website for a Nairobi-based strategy and communication consultancy, presenting its services and philosophy and inviting leaders to start a conversation.',
+    pages: ['Home', 'About', 'Services', 'Contact'],
+    features: ['Full-screen hero with rotating messages', 'Service overview for strategy, design and brand communication', 'Philosophy and guiding-principles sections', 'Audience sections for leaders and business owners', 'Enquiry form with phone and WhatsApp options', 'Cookie notice and responsive layout'],
+    gallery: [
+      { file: 'services', caption: 'Services overview with strategy, design and brand communication', page: '' },
+      { file: 'contact', caption: 'Contact section with enquiry form, phone and WhatsApp', page: '' },
+    ],
+    noMobile: true,
+  },
+  {
+    slug: 'branham-samwel',
+    name: 'Branham Samwel',
+    category: 'Publishing',
+    type: 'Blogging website',
+    url: 'https://branhamsamwel.com/',
+    domain: 'branhamsamwel.com',
+    summary:
+      'A personal blogging website with a searchable article library, topic filters and article types, built for readable long-form writing.',
+    pages: ['Home', 'Articles', 'Featured', 'About', 'Contact'],
+    features: ['Search across titles, summaries and full text', 'Topic category filters', 'Filter by article type', 'Article cards with date and reading time', 'Featured articles section', 'Responsive layout'],
+    gallery: [],
+    noMobile: true,
+  },
 ].map((p) => ({
   ...p,
   href: `/portfolio/${p.slug}/`,
@@ -226,5 +257,5 @@ export const projects = [
   // Inner-page screenshots: <slug>-<file>-800.webp and -1600.webp (16:10, desktop).
   gallery: (p.gallery ?? []).map((g) => ({ ...g, src: `/assets/images/portfolio/${p.slug}-${g.file}`, url: new URL(g.page, p.url).href })),
   // Phone screenshot of the homepage: <slug>-mobile-360.webp and -720.webp (390x844 viewport).
-  mobileScreenshot: `/assets/images/portfolio/${p.slug}-mobile`,
+  mobileScreenshot: p.noMobile ? null : `/assets/images/portfolio/${p.slug}-mobile`,
 }));
