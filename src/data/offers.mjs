@@ -35,6 +35,37 @@
 
 export const offers = [
   {
+    id: 'december-christmas-ecommerce',
+    title: 'December Christmas Offer: E-commerce & Applications',
+    description:
+      'An e-commerce website or custom application for KSh 84,000, with a free domain for 1 year and 1 month of editing included.',
+    image: 'december-christmas-ecommerce',
+    imageWidth: 1024,
+    imageHeight: 1536,
+    imageAlt: 'December Christmas offer: e-commerce and applications for only KSh 84,000, with a free domain for 1 year and 1 month of editing included. Valid until 31st December.',
+    price: 'KSh 84,000',
+    includes: ['Secure online store', 'Responsive applications', 'Free domain for 1 year', '1 month of editing included', 'Ongoing support'],
+    validUntil: '2026-12-31',
+    service: 'Web Development',
+    ctaLabel: 'Book Your Project',
+  },
+  {
+    id: 'december-websites',
+    title: 'Hello December: Static & E-commerce Websites',
+    description:
+      'Grow your business online this December: a static website for KSh 22,000 or an e-commerce website for KSh 84,000, both with 2 months of free hosting.',
+    image: 'december-websites',
+    imageWidth: 1024,
+    imageHeight: 1536,
+    imageAlt: 'Hello December special offer. Static website package was KSh 25,000, now KSh 22,000. E-commerce website package was KSh 100,000, now KSh 84,000. Both include free hosting for 2 months. 30% deposit to start your project.',
+    price: 'From KSh 22,000',
+    wasPrice: 'KSh 25,000',
+    includes: ['Static website: professional, mobile responsive design, .co.ke domain setup, basic SEO', 'E-commerce website: online store, product management, secure payment integration', 'Free hosting for 2 months', '30% deposit to start your project'],
+    validUntil: '2026-12-31',
+    service: 'Web Development',
+    ctaLabel: 'Get Your Website',
+  },
+  {
     id: 'black-november-static-websites',
     title: 'Black November: Static Websites',
     description:

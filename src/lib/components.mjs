@@ -258,8 +258,11 @@ function offerImage(o, sizes) {
   const hasExt = /\.\w+$/.test(o.image);
   const src = hasExt ? base : `${base}-800.webp`;
   const srcset = hasExt ? '' : ` srcset="${base}-800.webp 800w, ${base}-1536.webp 1536w" sizes="${sizes}"`;
-  return `<img src="${src}"${srcset} width="${o.imageWidth ?? 1536}" height="${o.imageHeight ?? 1024}" loading="lazy" decoding="async" alt="${esc(o.imageAlt ?? o.title)}" class="block h-auto w-full">`;
+  return `<img src="${src}"${srcset} width="${o.imageWidth ?? 1536}" height="${o.imageHeight ?? 1024}" loading="lazy" decoding="async" alt="${esc(o.imageAlt ?? o.title)}" class="block h-auto ${portrait(o) ? 'mx-auto w-full max-w-[19rem] rounded-xl shadow-lg ring-1 ring-slate-900/10 sm:max-w-sm' : 'w-full'}">`;
 }
+
+/** Flyers taller than wide (portrait) are shown at a limited width on a padded panel so they never dominate the page. */
+const portrait = (o) => (o.imageHeight ?? 1024) > (o.imageWidth ?? 1536);
 
 /**
  * Offer card. `compact` (homepage) stacks the image above a short summary;
@@ -281,7 +284,7 @@ export function offerCard(o, { compact = false } = {}) {
 
   if (compact) {
     return `<article class="card flex flex-col overflow-hidden" ${attrs}>
-    <a href="/offers/#offer-${o.id}" class="relative block border-b border-slate-200 dark:border-slate-800">${offerImage(o, '(min-width: 768px) 600px, 100vw')}${badge}</a>
+    <a href="/offers/#offer-${o.id}" class="relative block border-b border-slate-200 dark:border-slate-800${portrait(o) ? ' bg-slate-50 p-5 sm:p-6 dark:bg-slate-900/40' : ''}">${offerImage(o, portrait(o) ? '384px' : '(min-width: 768px) 600px, 100vw')}${badge}</a>
     <div class="flex flex-1 flex-col p-6 sm:p-7">
       ${ends}
       <h3 class="mt-3 text-xl font-semibold tracking-tight">${esc(o.title)}</h3>
@@ -296,15 +299,15 @@ export function offerCard(o, { compact = false } = {}) {
   }
 
   return `<article class="card grid scroll-mt-24 overflow-hidden lg:grid-cols-12" ${attrs}>
-    <div class="relative border-b border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/40 lg:col-span-7 lg:flex lg:items-center lg:border-b-0 lg:border-r">${offerImage(o, '(min-width: 1024px) 720px, 100vw')}${badge}</div>
-    <div class="flex flex-col p-6 sm:p-8 lg:col-span-5">
+    <div class="relative border-b border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/40 lg:flex lg:items-center lg:border-b-0 lg:border-r ${portrait(o) ? 'p-5 sm:p-8 lg:col-span-5 lg:p-10' : 'lg:col-span-7'}">${offerImage(o, portrait(o) ? '384px' : '(min-width: 1024px) 720px, 100vw')}${badge}</div>
+    <div class="flex flex-col p-6 sm:p-8 lg:justify-center ${portrait(o) ? 'lg:col-span-7 lg:p-10' : 'lg:col-span-5'}">
       ${ends}
       <h2 class="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">${esc(o.title)}</h2>
       <p class="mt-3 text-lg leading-relaxed">${esc(o.description)}</p>
       ${price}
       ${o.includes?.length ? checkList(o.includes.map(esc), 'mt-6 space-y-2.5 border-t border-slate-200 pt-6 text-[0.9375rem] dark:border-slate-800') : ''}
       <div class="mt-auto pt-8">
-        <div class="flex flex-col gap-3 sm:flex-row">
+        <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <a href="${claim}" class="btn-primary">${esc(o.ctaLabel ?? 'Claim This Offer')}${icon('arrow-right')}</a>
           <a href="${contacts[0].waLink}?text=${encodeURIComponent(`Hello Protrixx Tech Solutions, I'm interested in the offer: ${o.title}`)}" class="btn-secondary" target="_blank" rel="noopener">${icon('message-circle')}Ask on WhatsApp</a>
         </div>
