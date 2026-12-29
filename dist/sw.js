@@ -3,7 +3,7 @@
 const VERSION = 'v3';
 const PAGES = `protrixx-pages-${VERSION}`;
 const ASSETS = `protrixx-assets-${VERSION}`;
-const PRECACHE = ['/', '/404.html', '/css/styles.css', '/js/main.js', '/assets/icons/icon-192.png'];
+const PRECACHE = ['/', '/404.html', '/css/styles.css?v=db020cdd', '/js/main.js?v=db020cdd', '/assets/icons/icon-192.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(PAGES).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
