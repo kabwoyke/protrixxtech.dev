@@ -276,8 +276,12 @@ export function offerCard(o, { compact = false } = {}) {
         ${o.wasPrice ? `<span class="text-slate-500 line-through dark:text-slate-400"><span class="sr-only">was </span>${esc(o.wasPrice)}</span>` : ''}
       </p>`
     : '';
+  // Filled in and revealed by src/js/offers.js. Not a live region, so screen readers are not interrupted every second.
+  const countdown = `<div class="mt-3 flex gap-2 [&[hidden]]:hidden" role="timer" aria-label="Time left on this offer" data-countdown hidden>${['days', 'hours', 'mins', 'secs']
+    .map((unit) => `<div class="min-w-[3.75rem] rounded-lg border border-amber-200 bg-amber-50 px-2 py-1.5 text-center dark:border-amber-900/60 dark:bg-amber-950/40"><span class="block text-xl font-semibold tabular-nums text-ink dark:text-white" data-unit="${unit}">00</span><span class="block text-xs text-amber-700 dark:text-amber-300">${unit}</span></div>`)
+    .join('')}</div>`;
   const ends = o.validUntil
-    ? `<p class="flex items-center gap-2 text-sm font-medium text-amber-700 dark:text-amber-300">${icon('clock', 'h-4 w-4')}Offer ends ${offerDate(o.validUntil)}</p>`
+    ? `<p class="flex items-center gap-2 text-sm font-medium text-amber-700 dark:text-amber-300">${icon('clock', 'h-4 w-4')}Offer ends ${offerDate(o.validUntil)}</p>${countdown}`
     : '';
   const badge = o.badge ? `<span class="absolute left-4 top-4 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-white shadow-sm">${esc(o.badge)}</span>` : '';
   const attrs = `id="offer-${o.id}" data-offer${o.validUntil ? ` data-valid-until="${o.validUntil}"` : ''} data-reveal`;
