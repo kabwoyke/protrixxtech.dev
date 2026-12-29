@@ -114,7 +114,7 @@ export function initContactForm() {
   function openEmailApp(data) {
     const subject = `Project enquiry: ${data.service}${data.company ? ` — ${data.company}` : ''}`;
     const href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(composeText(data))}`;
-    const wa = `https://wa.me/254799967606?text=${encodeURIComponent(`Hello Protrixx Tech Solutions, I would like to discuss a software project.\n\n${composeText(data)}`)}`;
+    const wa = `https://wa.me/254715389568?text=${encodeURIComponent(`Hello Protrixx Tech Solutions, I would like to discuss a software project.\n\n${composeText(data)}`)}`;
     window.location.href = href;
     showStatus(
       'success',

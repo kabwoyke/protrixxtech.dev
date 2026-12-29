@@ -26,9 +26,9 @@ export const contacts = [
   {
     name: 'Kennedy Mutiria',
     role: 'Co-Founder',
-    phoneDisplay: '+254 799 967606',
-    phoneE164: '+254799967606',
-    whatsapp: '254799967606',
+    phoneDisplay: '+254 715 389568',
+    phoneE164: '+254715389568',
+    whatsapp: '254715389568',
   },
   {
     name: 'Edward Kaboi',

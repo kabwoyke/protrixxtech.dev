@@ -74,7 +74,7 @@ Co-Founder
 Phone:
 
 ```text
-+254 799 967606
++254 715 389568
 ```
 
 Available through:
@@ -1161,19 +1161,19 @@ Display:
 ## Kennedy Mutiria
 
 ```text
-+254 799 967606
++254 715 389568
 ```
 
 Phone:
 
 ```text
-tel:+254799967606
+tel:+254715389568
 ```
 
 WhatsApp:
 
 ```text
-https://wa.me/254799967606
+https://wa.me/254715389568
 ```
 
 ## Edward Kaboi
@@ -1675,7 +1675,7 @@ Short description.
 Kennedy:
 
 ```text
-+254 799 967606
++254 715 389568
 ```
 
 Edward:
@@ -1705,7 +1705,7 @@ Use WhatsApp appropriately for contact CTAs.
 Kennedy:
 
 ```text
-https://wa.me/254799967606
+https://wa.me/254715389568
 ```
 
 Edward:
@@ -2417,7 +2417,7 @@ Check:
 Verify:
 
 ```text
-+254 799 967606
++254 715 389568
 0758262427
 protrixxtechsolutions@gmail.com
 ```
@@ -2425,7 +2425,7 @@ protrixxtechsolutions@gmail.com
 Verify:
 
 ```text
-https://wa.me/254799967606
+https://wa.me/254715389568
 https://wa.me/254758262427
 ```
 
@@ -2538,7 +2538,7 @@ protrixxtechsolutions@gmail.com
 Kennedy Mutiria:
 
 ```text
-+254 799 967606
++254 715 389568
 ```
 
 Edward Kaboi:
